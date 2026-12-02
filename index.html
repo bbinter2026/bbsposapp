@@ -3089,4 +3089,19 @@ if(typeof printBill==="function"){const _pb=printBill;
 })();
 
 </script>
+<style id="mobile-fix">
+/* FIX 1: o contentor dos avisos (toast) ficava invisível por cima do ecrã e bloqueava todos os toques */
+.toast-container{pointer-events:none!important}
+.toast-container .toast{pointer-events:auto}
+@media(max-width:820px),(pointer:coarse){
+  .toast-container{top:calc(var(--m-top,56px) + 6px)!important;bottom:auto!important;left:10px!important;right:10px!important;max-width:none!important;height:auto!important}
+}
+/* FIX 2: animações pesadas (brilho rotativo, skeleton, pulsos) congelam telemóveis fracos */
+@media(max-width:820px),(pointer:coarse){
+  .login-card:before,.as-card:before,.login-card .btn-primary:before,.login-card .lic-hint:before,.lic-feats:before,
+  .login-card,.as-card,.login-card .btn-primary,.login-card .lic-hint,.lic-feats,
+  .pb-btn,.pb-btn:before,.pb-btn:after,.pb-tag,.pr-promo,.skel,.av-dot,.form-control{animation:none!important}
+  *{scroll-behavior:auto!important}
+}
+</style>
 </body></html>
